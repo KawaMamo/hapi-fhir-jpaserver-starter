@@ -107,11 +107,16 @@ spring:
 
   datasource:
     # url: "jdbc:h2:file:./target/database/h2"
-    url: jdbc:h2:mem:test_mem
-    username: sa
-    password: null
-    driver-class-name: org.h2.Driver
+    #url: jdbc:h2:mem:test_mem
+    #username: sa
+    #password: null
+    #driver-class-name: org.h2.Driver
     # max-active: 15     # (ignored with HikariCP; use hikari.maximum-pool-size)
+    url: jdbc:postgresql://localhost:5432/hapi
+    username: admin
+    password: admin
+    driverClassName: org.postgresql.Driver
+
     hikari:
       maximum-pool-size: 10
 
@@ -123,7 +128,7 @@ spring:
         # Hibernate dialect is auto-detected except for H2/Postgres.
         # If using H2:     ca.uhn.fhir.jpa.model.dialect.HapiFhirH2Dialect
         # If using Postgres: ca.uhn.fhir.jpa.model.dialect.HapiFhirPostgresDialect
-        dialect: ${HIBERNATE_DIALECT:ca.uhn.fhir.jpa.model.dialect.HapiFhirH2Dialect}
+        dialect: ${HIBERNATE_DIALECT:ca.uhn.fhir.jpa.model.dialect.HapiFhirPostgresDialect}
 
         # --- Optional Hibernate DDL & tuning (commented out from source) ---
         hbm2ddl:
@@ -195,7 +200,17 @@ hapi:
     ig_runtime_upload_enabled: false
     # validate_resource_status_for_package_upload: false   # default true
     # install_transitive_ig_dependencies: true
-    # implementationguides:
+    implementationguides:
+      de_basis:
+        packageUrl: 'https://packages.simplifier.net/de.basisprofil.r4/-/de.basisprofil.r4-1.5.4.tgz'
+        name: 'de.basisprofil.r4'
+        version: '1.5.4'
+      mii_base:
+        url: https://medizininformatik-initiative.github.io/kerndatensatz-basis/package.tgz
+        name: de.medizininformatikinitiative.kerndatensatz.base
+        version : 2026.0.0
+        # This automatically sets up the validation interceptor
+        repository_validation_enabled: true
     #   swiss:
     #     name: swiss.mednet.fhir
     #     version: 0.8.0
@@ -304,7 +319,7 @@ hapi:
     # -------------------------------------------------------------------------------
     # allow_cascading_deletes: true
     # allow_contains_searches: true
-    # allow_external_references: true
+    allow_external_references: false
     # allow_multiple_delete: true
     # allow_override_default_search_params: true
     # auto_create_placeholder_reference_targets: false
